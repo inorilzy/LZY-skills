@@ -23,7 +23,14 @@ Use these cases when changing the planning/approval contract in SKILL.md. These 
 | New or resumed roster | New members get unique short names rather than role-number labels; resumed members retain their existing names. |
 | Automatic goal continuation while awaiting approval | No dispatch or repeated approval questions; obey goal-control permissions. |
 | User asks to update/push this skill | Edit the skill only; do not resume the implementation goal. |
+| Tracker config says local Markdown but tickets are GitHub issues | Follow the user's ticket pointers, log the mismatch, tell the user to fix the config with the staged plan; never read from both. |
+| GitHub tracker, `gh auth status` fails or repo mismatch | Stop under rule 8 before staging; do not fall back to local tracker files. |
+| GitHub issue labelled `ready-for-human` / `needs-info` / `blocked` | Ledger row `blocked` with the label as reason; downstream also `blocked`; never dispatched. |
+| Native `blockedBy` and body `Blocked by:` disagree | Take the union; captain decides conflicts under rule 7 and logs them. |
+| GitHub ticket merged into integration branch | Comment SHA and tests on the issue, add `Closes #N` to the draft PR, leave the issue open unless config says integration-branch merge closes it. |
+| Issue `updatedAt` changed since snapshot | Refresh the snapshot and recheck labels and dependencies before dispatch. |
+| Implementer asked to update a GitHub issue | Not allowed; only the captain writes the tracker. |
 
 ## Scope of this change
 
-Frontmatter and invocation routing are unchanged. Existing worktree isolation, merge-before-dependency completion, fixed pool size, and deployment authorization remain in force. A documentation change does not fix a runtime that validates inherited routes before displaying the plan.
+Frontmatter and invocation routing are unchanged. The issue tracker adapter section adds GitHub Issues support; rule 7 permits only the tracker writes it lists. Existing worktree isolation, merge-before-dependency completion, fixed pool size, and deployment authorization remain in force. A documentation change does not fix a runtime that validates inherited routes before displaying the plan.
